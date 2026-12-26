@@ -1,0 +1,27 @@
+import { getBlogs } from "../services/blogs";
+import Link from "next/link";
+
+
+
+export default function Blogs() {
+  const blogs = getBlogs();
+
+  return (
+    <div>
+      <h1>Blogs</h1>
+
+      <Link href="/blogs/new">Create New Blog</Link>
+
+      {blogs.map((blog) => (
+        <div key={blog.id}>
+          <h2>{blog.title}</h2>
+          <p>Author: {blog.author}</p>
+          <p>
+            URL: <a href={blog.url}>{blog.url}</a>
+          </p>
+          <p>Likes: {blog.likes}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
