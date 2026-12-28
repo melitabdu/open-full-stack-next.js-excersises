@@ -1,17 +1,43 @@
 import { getBlogs } from "../services/blogs";
 import Link from "next/link";
 
-export default function Blogs() {
-  const blogs = getBlogs();
+export const instant = false;
 
-  // Sort blogs by likes in descending order
-  const sortedBlogs = [...blogs].sort((a, b) => b.likes - a.likes);
+export default async function Blogs({
+  searchParams,
+}: {
+  searchParams: Promise<{ filter?: string }>;
+}) {
+  const { filter } = await searchParams;
+
+  const allBlogs = getBlogs();
+
+  const filteredBlogs = filter
+    ? allBlogs.filter((blog) =>
+        blog.title.toLowerCase().includes(filter.toLowerCase())
+      )
+    : allBlogs;
+
+  const sortedBlogs = [...filteredBlogs].sort(
+    (a, b) => b.likes - a.likes
+  );
 
   return (
     <div>
       <h1>Blogs</h1>
 
       <Link href="/blogs/new">Create New Blog</Link>
+
+      <form action="/blogs" method="GET">
+        <input
+          type="text"
+          name="filter"
+          placeholder="Search blogs by title..."
+          defaultValue={filter || ""}
+        />
+
+        <button type="submit">Search</button>
+      </form>
 
       {sortedBlogs.map((blog) => (
         <div key={blog.id}>
@@ -30,6 +56,10 @@ export default function Blogs() {
           <p>Likes: {blog.likes}</p>
         </div>
       ))}
+
+      {sortedBlogs.length === 0 && (
+        <p>No blogs found matching "{filter}".</p>
+      )}
     </div>
   );
 }
