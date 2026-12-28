@@ -4,13 +4,16 @@ import Link from "next/link";
 export default function Blogs() {
   const blogs = getBlogs();
 
+  // Sort blogs by likes in descending order
+  const sortedBlogs = [...blogs].sort((a, b) => b.likes - a.likes);
+
   return (
     <div>
       <h1>Blogs</h1>
 
       <Link href="/blogs/new">Create New Blog</Link>
 
-      {blogs.map((blog) => (
+      {sortedBlogs.map((blog) => (
         <div key={blog.id}>
           <h2>
             <Link href={`/blogs/${blog.id}`}>
