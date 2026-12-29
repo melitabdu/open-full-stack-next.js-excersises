@@ -43,11 +43,10 @@ export const addBlog = (title: string, author: string, url: string) => {
 
   return newBlog;
 };
-
 export const likeBlogById = (id: number) => {
-  const blog = blogs.find((blog) => blog.id === id);
+  const blog = blogs.find((blog) => blog.id === id)
 
-  if (!blog) return;
-
-  blog.likes += 1;
-};
+  if (blog) {
+    blog.likes += 1
+  }
+}
