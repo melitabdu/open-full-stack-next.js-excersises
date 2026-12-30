@@ -14,7 +14,7 @@ export default async function UsersPage() {
       {users.map((user) => (
         <div key={user.id}>
           <h2>
-            <Link href={`/users/${user.id}`}>
+            <Link href={`/users/${user.username}`}>
               {user.name}
             </Link>
           </h2>

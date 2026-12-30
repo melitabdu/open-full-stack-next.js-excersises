@@ -1,41 +1,36 @@
 
 import { notFound } from "next/navigation";
-import { getBlogById } from "../../services/blogs";
-import { likeBlog } from "../../actions/blogs";
+import Link from "next/link";
+import { getUserByUsername } from "../../services/users";
 
 export const instant = false;
 
-const BlogPage = async ({
+export default async function UserPage({
   params,
 }: {
-  params: Promise<{ id: string }>;
-}) => {
-  const { id } = await params;
+  params: Promise<{ username: string }>;
+}) {
+  const { username } = await params;
 
-  const blog = await getBlogById(Number(id));
+  const user = await getUserByUsername(username);
 
-  if (!blog) {
+  if (!user) {
     notFound();
   }
 
   return (
     <div>
-      <h2>{blog.title}</h2>
+      <h1>{user.name}</h1>
 
-      <p>Author: {blog.author}</p>
+      <h2>Added blogs</h2>
 
-      <p>
-        URL: <a href={blog.url}>{blog.url}</a>
-      </p>
-
-      <p>Likes: {blog.likes}</p>
-
-      <form action={likeBlog}>
-        <input type="hidden" name="id" value={blog.id} />
-        <button type="submit">Like</button>
-      </form>
+      {user.blogs.map((blog) => (
+        <div key={blog.id}>
+          <Link href={`/blogs/${blog.id}`}>
+            {blog.title}
+          </Link>
+        </div>
+      ))}
     </div>
   );
-};
-
-export default BlogPage;
+}
