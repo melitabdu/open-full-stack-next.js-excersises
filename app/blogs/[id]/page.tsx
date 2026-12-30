@@ -1,3 +1,4 @@
+
 import { notFound } from "next/navigation";
 import { getBlogById } from "../../services/blogs";
 import { likeBlog } from "../../actions/blogs";
@@ -11,7 +12,7 @@ const BlogPage = async ({
 }) => {
   const { id } = await params;
 
-  const blog = getBlogById(Number(id));
+  const blog = await getBlogById(Number(id));
 
   if (!blog) {
     notFound();

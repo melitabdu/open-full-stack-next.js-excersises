@@ -1,3 +1,4 @@
+
 import { getBlogs } from "../services/blogs";
 import Link from "next/link";
 
@@ -10,7 +11,7 @@ export default async function Blogs({
 }) {
   const { filter } = await searchParams;
 
-  const allBlogs = getBlogs();
+  const allBlogs = await getBlogs();
 
   const filteredBlogs = filter
     ? allBlogs.filter((blog) =>

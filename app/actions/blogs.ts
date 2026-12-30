@@ -1,3 +1,4 @@
+
 "use server";
 
 import { redirect } from "next/navigation";
@@ -9,7 +10,7 @@ export const createBlog = async (formData: FormData) => {
   const author = formData.get("author") as string;
   const url = formData.get("url") as string;
 
-  addBlog(title, author, url);
+  await addBlog(title, author, url);
 
   revalidatePath("/blogs");
 
@@ -19,7 +20,7 @@ export const createBlog = async (formData: FormData) => {
 export const likeBlog = async (formData: FormData) => {
   const id = Number(formData.get("id"));
 
-  likeBlogById(id);
+  await likeBlogById(id);
 
   revalidatePath(`/blogs/${id}`);
   revalidatePath("/blogs");

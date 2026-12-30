@@ -1,52 +1,47 @@
-let blogs = [
-  {
-    id: 1,
-    title: "React Basics",
-    author: "Abebe Kebede",
-    url: "https://react.dev",
-    likes: 25,
-  },
-  {
-    id: 2,
-    title: "Learning Next.js",
-    author: "Hana Mohammed",
-    url: "https://nextjs.org",
-    likes: 40,
-  },
-  {
-    id: 3,
-    title: "JavaScript Fundamentals",
-    author: "Dawit Alemu",
-    url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-    likes: 15,
-  },
-];
 
-export const getBlogs = () => {
-  return blogs;
+import { db } from "../../db/index";
+import { blogs } from "../../db/schema";
+import { eq, sql } from "drizzle-orm";
+
+export const getBlogs = async () => {
+  return await db.select().from(blogs);
 };
 
-export const getBlogById = (id: number) => {
-  return blogs.find((blog) => blog.id === id);
+export const getBlogById = async (id: number) => {
+  const result = await db
+    .select()
+    .from(blogs)
+    .where(eq(blogs.id, id));
+
+  return result[0];
 };
 
-export const addBlog = (title: string, author: string, url: string) => {
-  const newBlog = {
-    id: Date.now(),
-    title,
-    author,
-    url,
-    likes: 0,
-  };
+export const addBlog = async (
+  title: string,
+  author: string,
+  url: string
+) => {
+  const result = await db
+    .insert(blogs)
+    .values({
+      title,
+      author,
+      url,
+      likes: 0,
+    })
+    .returning();
 
-  blogs.push(newBlog);
-
-  return newBlog;
+  return result[0];
 };
-export const likeBlogById = (id: number) => {
-  const blog = blogs.find((blog) => blog.id === id)
 
-  if (blog) {
-    blog.likes += 1
-  }
-}
+export const likeBlogById = async (id: number) => {
+  const result = await db
+    .update(blogs)
+    .set({
+      likes: sql`${blogs.likes} + 1`,
+    })
+    .where(eq(blogs.id, id))
+    .returning();
+
+  return result[0];
+};
